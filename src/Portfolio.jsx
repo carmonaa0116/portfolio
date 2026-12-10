@@ -4,7 +4,7 @@ import {
   ExternalLink, Code2, Briefcase, User, ChevronDown, Send,
   GraduationCap, Terminal, Globe, ArrowRight, Zap,
   Server, Sparkles, Brain, Cpu, BrainCircuit, Wrench, Database,
-  UserCheck,
+  UserCheck, ChartColumn, Award,
 } from "lucide-react";
 
 /* ─────────────────────────── ICONS ─────────────────────────── */
@@ -42,21 +42,28 @@ const SKILLS_DATA = [
     icon: Globe,
     gradient: "from-blue-500 to-cyan-500",
     badge: "dark:bg-blue-500/10 bg-blue-50 dark:border-blue-500/20 border-blue-200 dark:text-blue-300 text-blue-600",
-    items: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Astro.js"],
+    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Redux", "Next.js", "Astro.js"],
   },
   {
     category: "Backend",
     icon: Server,
     gradient: "from-emerald-500 to-teal-500",
     badge: "dark:bg-emerald-500/10 bg-emerald-50 dark:border-emerald-500/20 border-emerald-200 dark:text-emerald-300 text-emerald-600",
-    items: ["PHP", "Java", ".NET", "Python", "Flask/FastAPI"],
+    items: ["Node.js", "Express", "Python", "PHP", "Java", "Spring Boot", "ASP.NET", "Flask/FastAPI", "APIs REST"],
   },
   {
     category: "Bases de Datos",
     icon: Database,
     gradient: "from-orange-500 to-amber-500",
     badge: "dark:bg-orange-500/10 bg-orange-50 dark:border-orange-500/20 border-orange-200 dark:text-orange-300 text-orange-600",
-    items: ["MySQL", "PostgreSQL", "MongoDB", "Redis", "Cassandra"],
+    items: ["SQL", "MySQL", "PostgreSQL", "DuckDB", "MongoDB", "Neo4j", "Redis", "Cassandra"],
+  },
+  {
+    category: "Análisis de Datos",
+    icon: ChartColumn,
+    gradient: "from-sky-500 to-indigo-500",
+    badge: "dark:bg-sky-500/10 bg-sky-50 dark:border-sky-500/20 border-sky-200 dark:text-sky-300 text-sky-600",
+    items: ["Pandas", "NumPy", "Estadística", "Power BI", "Tableau", "Plotly", "Streamlit", "Web scraping"],
   },
   {
     category: "Big Data",
@@ -64,7 +71,7 @@ const SKILLS_DATA = [
     icon: Cpu,
     gradient: "from-indigo-500 to-blue-600",
     badge: "dark:bg-indigo-500/10 bg-indigo-50 dark:border-indigo-500/20 border-indigo-200 dark:text-indigo-300 text-indigo-600",
-    items: ["Apache Spark", "Hadoop", "Kafka", "Databricks", "ETL Pipelines"],
+    items: ["Apache Spark", "Hadoop", "Hive", "Kafka", "Databricks", "ETL Pipelines"],
   },
   {
     category: "IA & Machine Learning",
@@ -72,7 +79,7 @@ const SKILLS_DATA = [
     icon: BrainCircuit,
     gradient: "from-violet-500 to-purple-600",
     badge: "dark:bg-violet-500/10 bg-violet-50 dark:border-violet-500/20 border-violet-200 dark:text-violet-300 text-violet-600",
-    items: ["Scikit-learn", "TensorFlow", "Keras", "PyTorch", "NLP", "Computer Vision"],
+    items: ["Scikit-learn", "XGBoost", "TensorFlow", "Keras", "PyTorch", "Hugging Face", "LLMs (Claude, Gemini, GPT)", "NLP", "Computer Vision"],
   },
   {
     category: "Herramientas & Cloud",
@@ -80,7 +87,7 @@ const SKILLS_DATA = [
     icon: Wrench,
     gradient: "from-cyan-500 to-sky-500",
     badge: "dark:bg-cyan-500/10 bg-cyan-50 dark:border-cyan-500/20 border-cyan-200 dark:text-cyan-300 text-cyan-600",
-    items: ["Git", "Docker", "Kubernetes", "AWS/Azure", "Jupyter", "Power BI"],
+    items: ["Git", "GitHub Actions", "Docker", "Kubernetes", "AWS/Azure", "Jupyter", "Velneo (ERP)"],
   },
   {
     category: "Soft Skills",
@@ -94,28 +101,105 @@ const SKILLS_DATA = [
 
 const PROJECTS = [
   {
-    title: "IBEX35 ETF Predictor v1.0",
+    title: "Aeropuerto: SQL avanzado y app web",
+    period: "Nov — Dic 2026",
     description:
-      "Pipeline integral de predicción semanal del ETF del IBEX 35 (EXS1.DE). Combina Machine Learning con análisis de sentimiento mediante FinBERT (110M parámetros). Arquitectura híbrida con XGBoost, análisis de 15 métricas de sentimiento, gestión de riesgo adaptativa con ATR y validación con TimeSeriesSplit.",
-    tags: ["Python", "XGBoost", "FinBERT", "ML", "NLP", "Finanzas"],
+      "Base de datos de operaciones aeroportuarias en MySQL 8, con una aplicación web que lanza las consultas en vivo contra ella.",
+    highlights: [
+      "21 tablas y más de 6 millones de filas, con 355.006 vuelos reales de EE. UU.",
+      "Funciones ventana, CTE recursivas, triggers e índices medidos con EXPLAIN ANALYZE",
+      "Hallazgo: cerca del 50 % de las salidas con retraso vienen de una llegada tardía previa del mismo avión",
+    ],
+    tags: ["MySQL", "SQL", "Python", "React", "TypeScript", "Node.js"],
+    github: "https://github.com/carmonaa0116/aeropuerto-sql",
+    demo: "https://aeropuerto-sql.vercel.app/",
+    demoLabel: "Demo",
+    note: "La demo online no ejecuta consultas en vivo.",
+    accent: "from-orange-500 to-amber-500",
+  },
+  {
+    title: "Vivienda y alquiler en España",
+    period: "Nov 2026",
+    description:
+      "¿Dónde es más difícil comprar o alquilar? Dashboard de principio a fin con datos abiertos del INE, los ministerios de Transportes y Vivienda e Inside Airbnb.",
+    highlights: [
+      "Pipeline reproducible en Python y modelo en estrella en DuckDB (unas 420.000 filas)",
+      "Indicador de asequibilidad para 306 municipios",
+      "Dos modelos predictivos validados sin fuga de información, con SHAP",
+    ],
+    tags: ["Python", "SQL", "DuckDB", "XGBoost", "Streamlit", "Plotly"],
+    github: "https://github.com/carmonaa0116/dashboard-vivienda-espana",
+    accent: "from-sky-500 to-indigo-500",
+  },
+  {
+    title: "Lead Generator Pro",
+    period: "Mar 2026",
+    description:
+      "Herramienta de prospección para freelances y agencias: encuentra negocios que necesitan una web, los prioriza y redacta el primer mensaje con IA.",
+    highlights: [
+      "Scraper de Google Maps con Playwright y radar de nuevas sociedades vía datos abiertos del BORME",
+      "Scoring explicable de 0 a 100 y mensajes con Gemini",
+      "51 tests y lint en cada push con GitHub Actions",
+    ],
+    tags: ["Python", "Streamlit", "Playwright", "aiohttp", "Gemini API", "pytest"],
+    github: "https://github.com/carmonaa0116/lead_generator",
+    accent: "from-pink-500 to-rose-500",
+  },
+  {
+    title: "IBEX 35 ETF Predictor",
+    period: "Ene — Feb 2026",
+    description:
+      "Sistema de apoyo a la decisión que predice la dirección y el retorno semanal del ETF iShares IBEX 35 (EXS1.DE).",
+    highlights: [
+      "XGBoost con búsqueda bayesiana de hiperparámetros (Optuna) y validación TimeSeriesSplit",
+      "Análisis de sentimiento con FinBERT y más de 80 indicadores técnicos y macro",
+      "Gestión de riesgo con stop-loss dinámico basado en ATR",
+    ],
+    tags: ["Python", "XGBoost", "Optuna", "FinBERT", "NLP", "Finanzas"],
     github: "https://github.com/carmonaa0116/IBEX35_ETF_PREDICTOR",
     accent: "from-blue-500 to-cyan-500",
   },
   {
-    title: "League Generator",
+    title: "Generador de Ligas con Gemini",
+    period: "Ene 2026",
     description:
-      "Generador de ligas deportivas y de videojuegos impulsado por IA. El usuario elige sus preferencias y en segundos la app monta una liga lista para usar. Interfaz construida con Gradio y resultados generados por Google Gemini. 100% open source.",
-    tags: ["Python", "Gradio", "Gemini API", "Open Source"],
-    github: null,
+      "Aplicación web que genera ligas deportivas y de videojuegos con IA a partir de nombres, descripciones o requisitos.",
+    highlights: [
+      "Formato de competición, calendario y reglas de puntuación en segundos",
+      "Interfaz en Gradio con tema oscuro propio",
+    ],
+    tags: ["Python", "Gradio", "Gemini API"],
+    github: "https://github.com/carmonaa0116/generador-ligas-gemini",
     accent: "from-emerald-500 to-teal-500",
   },
   {
     title: "BrochureAI",
     description:
-      "Aplicación CLI con IA que genera materiales corporativos a partir de la web de una empresa. Scraping híbrido con BeautifulSoup y Playwright, selección inteligente de contenido, salida en HTML o Markdown, soporte multilingüe en 6 idiomas y caché eficiente.",
-    tags: ["Python", "BeautifulSoup", "Playwright", "Gemini 2.0 Flash", "CLI"],
+      "Aplicación CLI con IA que genera folletos corporativos a partir de la web de una empresa.",
+    highlights: [
+      "Scraping híbrido con BeautifulSoup y Playwright para sitios estáticos y SPA",
+      "Gemini 2.0 Flash para seleccionar y redactar el contenido",
+      "Salida en HTML o Markdown en 6 idiomas, con caché y rate limiting",
+    ],
+    tags: ["Python", "BeautifulSoup", "Playwright", "Gemini API", "CLI"],
     github: "https://github.com/carmonaa0116/brochure-ai",
     accent: "from-violet-500 to-purple-600",
+  },
+];
+
+const CERTIFICATIONS = [
+  {
+    title: "Procesamiento de datos con Java (IFCT079PO)",
+    issuer: "Ipartek",
+    date: "Dic 2025",
+    detail: "ID de credencial: F241054AA",
+  },
+  {
+    title: "Git",
+    issuer: "OpenWebinars",
+    date: "Dic 2024",
+    detail: "7 horas de formación práctica: repositorios locales y remotos y resolución de conflictos.",
+    url: "https://openwebinars.net/academia/aprende/git/",
   },
 ];
 
@@ -336,7 +420,7 @@ function Hero() {
   const roles = [
     "Desarrollador Web Full Stack",
     "Especialista en IA & Big Data",
-    "Creador de Soluciones Escalables",
+    "Analista de Datos en formación",
   ];
   const typed = useTypewriter(roles);
 
@@ -375,7 +459,7 @@ function Hero() {
           dark:border-slate-700 border-slate-200 border
           dark:text-slate-400 text-slate-500 text-xs sm:text-sm mb-6 sm:mb-7 shadow-sm">
           <MapPin size={12} />
-          <span>Ciudad Real, España</span>
+          <span>Albacete, España</span>
         </div>
 
         {/* Name */}
@@ -396,7 +480,7 @@ function Hero() {
 
         {/* Bio */}
         <p className="max-w-xl sm:max-w-2xl mx-auto dark:text-slate-400 text-slate-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 px-2 sm:px-0">
-          Especializado en aplicaciones Full Stack modernas, con experiencia en interfaces de usuario, backends escalables e inteligencia artificial aplicada a problemas reales.
+          Desarrollador web especializado en IA y Big Data. Construyo aplicaciones Full Stack y proyectos de datos de principio a fin, desde la base de datos hasta la interfaz.
         </p>
 
         {/* CTAs */}
@@ -451,7 +535,7 @@ function About() {
   return (
     <section id="sobre-mi" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <SectionTitle label="// sobre mí" title="Quién soy" subtitle="Desarrollador, aprendiz permanente y entusiasta de la IA" />
+        <SectionTitle label="// sobre mí" title="Quién soy" subtitle="Desarrollador web especializado en IA y Big Data" />
         <div className="grid lg:grid-cols-5 gap-8 lg:gap-16 items-start">
           <FadeIn from="left" className="lg:col-span-3 space-y-5 dark:text-slate-300 text-slate-700 text-base sm:text-[1.05rem] leading-relaxed">
             <p>
@@ -461,10 +545,10 @@ function About() {
               Mi stack abarca desde interfaces React modernas hasta backends robustos, bases de datos optimizadas y pipelines de Machine Learning. Cada proyecto es una oportunidad de combinar precisión técnica con diseño pensado en las personas.
             </p>
             <p>
-              Actualmente combinando mi formación en Desarrollo Web con un curso de especialización en IA y Big Data, porque creo que el futuro del software pasa por la inteligencia aplicada a problemas reales.
+              Tras titularme en Desarrollo de Aplicaciones Web y completar el curso de especialización en IA y Big Data, ahora curso Análisis de Datos en Ironhack para convertir datos en decisiones.
             </p>
             <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
-              {["Full Stack", "IA & ML", "UX-Driven", "Open Source"].map(tag => (
+              {["Full Stack", "IA & ML", "Análisis de Datos", "Open Source"].map(tag => (
                 <span key={tag} className="px-3 py-1 rounded-full text-xs font-semibold
                   dark:bg-blue-500/10 bg-blue-50 dark:border-blue-500/20 border-blue-200 border
                   dark:text-blue-300 text-blue-600">{tag}</span>
@@ -474,10 +558,10 @@ function About() {
 
           <FadeIn delay={150} className="lg:col-span-2 grid grid-cols-2 gap-3">
             {[
-              { icon: Code2, label: "Frontend", desc: "React, Next.js, Astro.js", grad: "from-blue-500 to-cyan-500" },
-              { icon: Server, label: "Backend", desc: "PHP, Java, .NET, Python", grad: "from-emerald-500 to-teal-500" },
-              { icon: Database, label: "Bases de datos", desc: "MySQL · MongoDB", grad: "from-orange-500 to-amber-500" },
-              { icon: Brain, label: "IA & ML", desc: "TensorFlow, XGBoost", grad: "from-violet-500 to-purple-600" },
+              { icon: Code2, label: "Frontend", desc: "React, TypeScript, Next.js", grad: "from-blue-500 to-cyan-500" },
+              { icon: Server, label: "Backend", desc: "Node.js, Python, PHP, Java", grad: "from-emerald-500 to-teal-500" },
+              { icon: Database, label: "Bases de datos", desc: "MySQL · DuckDB · MongoDB", grad: "from-orange-500 to-amber-500" },
+              { icon: Brain, label: "IA & Datos", desc: "XGBoost, Pandas, LLMs", grad: "from-violet-500 to-purple-600" },
             ].map(({ icon: Icon, label, desc, grad }) => (
               <div key={label}
                 className="p-4 rounded-2xl dark:bg-slate-900/60 bg-white border dark:border-slate-800 border-slate-200
@@ -502,7 +586,7 @@ function Skills() {
     <section id="skills" className="py-20 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 dark:bg-slate-900/40 bg-slate-100/60">
       <div className="max-w-6xl mx-auto">
         <SectionTitle label="// skills" title="Stack técnico" subtitle="Tecnologías y herramientas que uso en el día a día" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {SKILLS_DATA.map(({ category, icon: Icon, gradient, badge, items }, i) => (
             <FadeIn key={category} delay={i * 70}>
               <div className="h-full p-5 sm:p-6 rounded-2xl dark:bg-slate-900/70 bg-white border dark:border-slate-800 border-slate-200
@@ -549,8 +633,8 @@ function Experience() {
                       <Briefcase size={18} className="text-white" />
                     </div>
                     <div>
-                      <h3 className="font-bold dark:text-white text-slate-900 leading-tight text-sm sm:text-base">Becario Desarrollador de Software</h3>
-                      <p className="dark:text-blue-400 text-blue-500 font-semibold text-sm mt-0.5">Nunsys S.L</p>
+                      <h3 className="font-bold dark:text-white text-slate-900 leading-tight text-sm sm:text-base">Desarrollo de Software (ERP) · Prácticas</h3>
+                      <p className="dark:text-blue-400 text-blue-500 font-semibold text-sm mt-0.5">Nunsys S.L. · Albacete · Presencial</p>
                     </div>
                   </div>
                   <span className="font-mono text-xs dark:text-slate-500 text-slate-400 dark:bg-slate-800 bg-slate-100 px-3 py-1.5 rounded-lg whitespace-nowrap self-start flex-shrink-0">
@@ -559,7 +643,8 @@ function Experience() {
                 </div>
                 <ul className="space-y-2.5">
                   {[
-                    "Desarrollo en plataforma Velneo para aplicaciones empresariales",
+                    "Desarrollo y adaptación de módulos del ERP Velneo, con arquitectura MVC, bases de datos relacionales y APIs",
+                    "Colaboración en desarrollo web y front end con metodologías ágiles y buenas prácticas de código",
                     "Mantenimiento y optimización de soluciones ERP con énfasis en usabilidad y rendimiento",
                     "Diseño y mejora de interfaces de usuario centradas en UX y accesibilidad",
                     "Administración y estructuración de bases de datos para garantizar integridad y eficiencia",
@@ -583,20 +668,31 @@ function Experience() {
 function Education() {
   const items = [
     {
-      title: "Desarrollo de Aplicaciones Web (DAW)",
-      institution: "IES Leonardo Da Vinci, Albacete",
-      period: "Finalizado en junio de 2025",
-      desc: "Creación y mantenimiento de aplicaciones web completas. Desarrollo de interfaces de usuario modernas, programación en entorno cliente y servidor, gestión de bases de datos y despliegue de soluciones en la nube de forma segura.",
-      gradient: "from-blue-500 to-violet-600",
+      title: "Análisis de Datos",
+      institution: "Ironhack Spain",
+      period: "Sep 2026 — Feb 2027",
+      desc: "Python y pandas, SQL, APIs y web scraping, estadística inferencial, visualización con Tableau y Power BI y fundamentos de Machine Learning con scikit-learn.",
+      tags: ["Python", "SQL", "Tableau", "Power BI"],
+      gradient: "from-sky-500 to-indigo-600",
+      active: true,
+    },
+    {
+      title: "Curso de Especialización en IA y Big Data",
+      institution: "C.I.F.P. Virgen de Gracia, Puertollano",
+      period: "Oct 2025 — Jun 2026",
+      desc: "Pipelines con Hadoop y Spark, MongoDB y Neo4j, algoritmos de Machine Learning con Python y PyTorch, integración de LLMs con fine-tuning (LoRA/PEFT) y demos con Gradio.",
+      tags: ["Spark", "Hadoop", "PyTorch", "Docker"],
+      gradient: "from-violet-500 to-pink-600",
       active: false,
     },
     {
-      title: "IA y Big Data",
-      institution: "IES Virgen de Gracia, Puertollano",
-      period: "En curso",
-      desc: "Especialización en programación de inteligencia artificial y análisis de datos masivos. Creación de modelos de Machine Learning y Deep Learning, procesamiento de lenguaje natural y diseño de sistemas Big Data para la toma de decisiones inteligentes.",
-      gradient: "from-violet-500 to-pink-600",
-      active: true,
+      title: "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)",
+      institution: "IES Leonardo Da Vinci, Albacete",
+      period: "Sep 2023 — Jun 2025",
+      desc: "Interfaces responsivas con HTML, CSS y JavaScript, programación en servidor con PHP, Java y ASP.NET, bases de datos MySQL, modelo MVC y control de versiones con Git.",
+      tags: ["JavaScript", "PHP", "Java", "MySQL"],
+      gradient: "from-blue-500 to-violet-600",
+      active: false,
     },
   ];
 
@@ -604,7 +700,7 @@ function Education() {
     <section id="educacion" className="py-20 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 dark:bg-slate-900/40 bg-slate-100/60">
       <div className="max-w-6xl mx-auto">
         <SectionTitle label="// educación" title="Formación académica" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
           {items.map((item, i) => (
             <FadeIn key={item.title} delay={i * 150}>
               <div className={`h-full p-6 sm:p-7 rounded-2xl dark:bg-slate-900/70 bg-white border transition-all duration-300
@@ -623,6 +719,38 @@ function Education() {
                 <p className="text-sm font-semibold dark:text-blue-400 text-blue-500 mb-1">{item.institution}</p>
                 <p className="font-mono text-xs dark:text-slate-500 text-slate-400 mb-3 sm:mb-4">{item.period}</p>
                 <p className="text-sm dark:text-slate-400 text-slate-600 leading-relaxed">{item.desc}</p>
+                <div className="flex flex-wrap gap-1.5 mt-4">
+                  {item.tags.map(tag => (
+                    <span key={tag} className="px-2.5 py-1 rounded-full text-xs font-medium
+                      dark:bg-slate-800 bg-slate-100 dark:text-slate-300 text-slate-600">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <h3 className="mt-12 mb-5 text-lg sm:text-xl font-bold dark:text-white text-slate-900">Certificaciones</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {CERTIFICATIONS.map((c, i) => (
+            <FadeIn key={c.title} delay={i * 100}>
+              <div className="h-full flex items-start gap-4 p-5 rounded-2xl dark:bg-slate-900/70 bg-white border dark:border-slate-800 border-slate-200">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                  <Award size={18} className="text-white" />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="font-bold text-sm sm:text-base dark:text-white text-slate-900 leading-snug">{c.title}</h4>
+                  <p className="text-sm font-semibold dark:text-blue-400 text-blue-500 mt-0.5">
+                    {c.issuer} <span className="font-mono text-xs font-normal dark:text-slate-500 text-slate-400">· {c.date}</span>
+                  </p>
+                  <p className="text-xs dark:text-slate-400 text-slate-600 mt-1.5 leading-relaxed">{c.detail}</p>
+                  {c.url && (
+                    <a href={c.url} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 mt-2 text-xs font-semibold dark:text-slate-300 text-slate-600 hover:text-blue-500">
+                      Ver curso <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
               </div>
             </FadeIn>
           ))}
@@ -649,14 +777,8 @@ function Projects() {
                   <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${p.accent} flex items-center justify-center shadow-lg`}>
                     <Terminal size={18} className="text-white" />
                   </div>
-                  {p.github && (
-                    <a href={p.github} target="_blank" rel="noopener noreferrer"
-                      className="p-2 rounded-lg dark:text-slate-600 text-slate-400
-                        dark:hover:text-white hover:text-slate-900
-                        dark:hover:bg-slate-800 hover:bg-slate-100
-                        transition-all">
-                      <ExternalLink size={15} />
-                    </a>
+                  {p.period && (
+                    <span className="font-mono text-xs dark:text-slate-500 text-slate-400">{p.period}</span>
                   )}
                 </div>
 
@@ -664,9 +786,17 @@ function Projects() {
                   group-hover:text-blue-500 transition-colors duration-200 leading-snug">
                   {p.title}
                 </h3>
-                <p className="text-xs sm:text-sm dark:text-slate-400 text-slate-600 leading-relaxed mb-4 sm:mb-5 flex-grow">
+                <p className="text-xs sm:text-sm dark:text-slate-400 text-slate-600 leading-relaxed mb-3">
                   {p.description}
                 </p>
+                <ul className="space-y-1.5 mb-4 sm:mb-5 flex-grow">
+                  {p.highlights.map(h => (
+                    <li key={h} className="flex items-start gap-2 text-xs dark:text-slate-400 text-slate-600 leading-relaxed">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="flex flex-wrap gap-1.5 mb-4 sm:mb-5">
                   {p.tags.map(tag => (
@@ -677,24 +807,23 @@ function Projects() {
                   ))}
                 </div>
 
-                {p.github ? (
-                  <a href={p.github} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold
-                      dark:bg-slate-800 bg-slate-100
-                      dark:hover:bg-blue-500 hover:bg-blue-500
-                      dark:text-slate-300 text-slate-600 hover:text-white
-                      transition-all duration-300">
-                    <GithubIcon size={15} />
-                    Ver en GitHub
-                  </a>
-                ) : (
-                  <div className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-medium
-                    dark:bg-slate-800/50 bg-slate-100/50
-                    dark:text-slate-600 text-slate-400 cursor-not-allowed select-none">
-                    <GithubIcon size={15} />
-                    Próximamente en GitHub
-                  </div>
-                )}
+                <div className="flex gap-2">
+                  {[
+                    { href: p.github, label: "GitHub", Icon: GithubIcon },
+                    { href: p.demo, label: p.demoLabel, Icon: ExternalLink },
+                  ].filter(l => l.href).map(({ href, label, Icon }) => (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold
+                        dark:bg-slate-800 bg-slate-100
+                        dark:hover:bg-blue-500 hover:bg-blue-500
+                        dark:text-slate-300 text-slate-600 hover:text-white
+                        transition-all duration-300">
+                      <Icon size={15} />
+                      {label}
+                    </a>
+                  ))}
+                </div>
+                {p.note && <p className="mt-2 text-center text-xs dark:text-slate-500 text-slate-400">{p.note}</p>}
               </div>
             </FadeIn>
           ))}
