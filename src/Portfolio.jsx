@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createParticleField } from "./particleField";
 import {
   Sun, Moon, Monitor, Menu, X, Mail, Phone, MapPin,
   ExternalLink, Code2, Briefcase, User, ChevronDown, Send,
@@ -416,6 +417,50 @@ function SectionTitle({ label, title, subtitle }) {
 
 /* ───────────────────────── SECTIONS ───────────────────────── */
 
+const STORY = [
+  {
+    title: "Vivienda y alquiler en España",
+    text: "¿Dónde es más difícil comprar o alquilar? Un indicador de asequibilidad para 306 municipios, construido con datos abiertos del INE, los ministerios y Inside Airbnb.",
+    tags: ["Python", "DuckDB", "XGBoost", "Streamlit"],
+  },
+  {
+    title: "Aeropuerto: SQL avanzado",
+    text: "355.006 vuelos reales de EE. UU. en una base de datos MySQL de 21 tablas y más de 6 millones de filas, con una aplicación web para explorarla.",
+    tags: ["MySQL", "SQL", "React", "Node.js"],
+    demo: "https://aeropuerto-sql.vercel.app/",
+  },
+];
+
+const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+function StoryCaption({ item }) {
+  return (
+    <div className="md:w-[36%] shrink-0 text-left">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold dark:text-white text-slate-900 leading-tight mb-2 sm:mb-3">{item.title}</h2>
+      <p className="dark:text-slate-400 text-slate-600 text-sm sm:text-base leading-relaxed mb-3 sm:mb-4 max-w-prose">{item.text}</p>
+      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-5">
+        {item.tags.map(tag => (
+          <span key={tag} className="px-2.5 py-1 rounded-lg text-xs font-medium dark:bg-slate-800/80 bg-white/80 border dark:border-slate-700 border-slate-200 dark:text-slate-300 text-slate-600">{tag}</span>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2.5">
+        <button onClick={() => scrollToId("proyectos")}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-500 to-violet-600 shadow-lg shadow-blue-500/20 active:scale-[0.97] transition-transform">
+          Ver el proyecto
+          <ArrowRight size={15} />
+        </button>
+        {item.demo && (
+          <a href={item.demo} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold dark:bg-slate-800/80 bg-white/80 border dark:border-slate-700 border-slate-200 dark:text-slate-200 text-slate-800 active:scale-[0.97] transition-transform">
+            <ExternalLink size={15} />
+            Abrir demo
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
   const roles = [
     "Desarrollador Web Full Stack",
@@ -423,109 +468,143 @@ function Hero() {
     "Analista de Datos en formación",
   ];
   const typed = useTypewriter(roles);
+  const sectionRef = useRef(null);
+  const stickyRef = useRef(null);
+  const canvasRef = useRef(null);
+  const slots = useRef([]);
+  const layers = useRef([]);
+  const [stage, setStage] = useState(0);
+  const [fallback, setFallback] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current, sticky = stickyRef.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const getSlots = () => {
+      const base = sticky.getBoundingClientRect();
+      return slots.current.map(el => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
+      });
+    };
+
+    let field = null;
+    try {
+      field = createParticleField(canvasRef.current, { container: sticky, section, getSlots, reduced });
+    } catch {
+      field = null;
+    }
+
+    let raf = 0, current = -1;
+    const update = () => {
+      raf = 0;
+      if (!field) setFallback(true);
+      const r = section.getBoundingClientRect();
+      const total = r.height - sticky.offsetHeight;
+      const s = (total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0) * 2;
+      field?.setProgress(s);
+      layers.current.forEach((el, k) => {
+        const o = reduced ? (Math.round(s) === k ? 1 : 0) : Math.max(0, Math.min(1, 1 - Math.abs(s - k) * 2.4));
+        el.style.opacity = o;
+        el.style.transform = reduced ? "none" : `translateY(${(k - s) * 28}px)`;
+      });
+      const idx = Math.round(s);
+      if (idx !== current) { current = idx; setStage(idx); }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    raf = requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      field?.destroy();
+    };
+  }, []);
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6">
-      {/* Background */}
-      <div className="absolute inset-0 dark:bg-slate-950 bg-slate-50 -z-10" />
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/3 left-1/4 w-72 sm:w-96 lg:w-[480px] h-72 sm:h-96 lg:h-[480px] bg-blue-500/8 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-60 sm:w-80 lg:w-[380px] h-60 sm:h-80 lg:h-[380px] bg-violet-500/8 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-[500px] lg:w-[600px] h-80 sm:h-[500px] lg:h-[600px] bg-cyan-500/4 rounded-full blur-3xl" />
-        <svg className="absolute inset-0 w-full h-full dark:opacity-[0.06] opacity-[0.12]" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="dot-grid" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
-              <circle cx="1.5" cy="1.5" r="1.5" className="dark:fill-slate-400 fill-slate-500" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#dot-grid)" />
-        </svg>
-      </div>
+    <section id="hero" ref={sectionRef} className="relative h-[270vh] md:h-[300vh]">
+      <div ref={stickyRef} className="sticky top-0 h-svh overflow-hidden dark:bg-slate-950 bg-slate-50">
+        <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full touch-pan-y" />
 
-      <div className="max-w-4xl mx-auto w-full text-center pt-24 pb-6">
-        {/* Avatar */}
-        <div className="relative mx-auto mb-6 sm:mb-8 w-24 h-24 sm:w-28 sm:h-28">
-          <div className="w-full h-full rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-purple-600 p-0.5 shadow-2xl shadow-blue-500/30">
-            <div className="w-full h-full rounded-full dark:bg-slate-900 bg-slate-100 flex items-center justify-center">
-              <img className="w-full h-full rounded-full dark:bg-slate-300 bg-slate-600" src="/1749914181090.jpg" alt="Avatar de Alejandro Carmona" />
-            </div>
+        {/* Etapa 1: el nombre */}
+        <div ref={el => { layers.current[0] = el; }} inert={stage !== 0}
+          className="absolute inset-0 flex flex-col items-center px-4 sm:px-6 pt-20 sm:pt-24 pb-5 sm:pb-8">
+          <div ref={el => { slots.current[0] = el; }} className="relative flex-1 min-h-[140px] w-full max-w-6xl flex items-center justify-center">
+            <h1 className={fallback
+              ? "text-5xl sm:text-7xl font-bold dark:text-white text-slate-900 tracking-tight text-center"
+              : "sr-only"}>
+              Alejandro Carmona
+            </h1>
           </div>
-          <span className="absolute bottom-1 right-1 w-4 h-4 sm:w-5 sm:h-5 bg-emerald-400 rounded-full border-2 dark:border-slate-950 border-slate-50 shadow" />
-        </div>
 
-        {/* Location badge */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full
-          dark:bg-slate-800/80 bg-white/80 backdrop-blur
-          dark:border-slate-700 border-slate-200 border
-          dark:text-slate-400 text-slate-500 text-xs sm:text-sm mb-6 sm:mb-7 shadow-sm">
-          <MapPin size={12} />
-          <span>Albacete, España</span>
-        </div>
-
-        {/* Name */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold dark:text-white text-slate-900 leading-[1.08] tracking-tight mb-4 sm:mb-5">
-          Alejandro{" "}
-          <span className="bg-gradient-to-r from-blue-500 via-violet-500 to-purple-500 bg-clip-text text-transparent">
-            Carmona
-          </span>
-        </h1>
-
-        {/* Typewriter */}
-        <div className="h-8 sm:h-9 flex items-center justify-center mb-5 sm:mb-7">
-          <span className="font-mono text-base sm:text-lg md:text-xl dark:text-slate-400 text-slate-500">
-            {typed}
-            <span className="ml-0.5 inline-block w-0.5 h-4 sm:h-5 bg-blue-500 align-middle animate-pulse" />
-          </span>
-        </div>
-
-        {/* Bio */}
-        <p className="max-w-xl sm:max-w-2xl mx-auto dark:text-slate-400 text-slate-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 px-2 sm:px-0">
-          Desarrollador web especializado en IA y Big Data. Construyo aplicaciones Full Stack y proyectos de datos de principio a fin, desde la base de datos hasta la interfaz.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-          <button
-            onClick={() => document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" })}
-            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-semibold text-white
-              bg-gradient-to-r from-blue-500 to-violet-600
-              shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40
-              hover:scale-105 transition-all duration-300 text-sm">
-            Ver proyectos
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
-          </button>
-          <button
-            onClick={() => document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" })}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-semibold text-sm
+          <div className="w-full max-w-2xl text-center">
+            <div className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full
               dark:bg-slate-800/80 bg-white/80 backdrop-blur
               dark:border-slate-700 border-slate-200 border
-              dark:text-slate-200 text-slate-800
-              hover:scale-105 hover:border-blue-500 transition-all duration-300 shadow-sm">
-            <Mail size={16} />
-            Contactar
-          </button>
+              dark:text-slate-400 text-slate-500 text-xs sm:text-sm mb-4 sm:mb-5 shadow-sm">
+              <img className="w-6 h-6 rounded-full object-cover" src="/1749914181090.jpg" alt="" />
+              <MapPin size={12} />
+              <span>Albacete, España</span>
+            </div>
+
+            <div className="h-7 sm:h-8 flex items-center justify-center mb-3 sm:mb-5">
+              <span className="font-mono text-sm sm:text-lg md:text-xl dark:text-slate-300 text-slate-600">
+                {typed}
+                <span className="ml-0.5 inline-block w-0.5 h-4 sm:h-5 bg-blue-500 align-middle motion-safe:animate-pulse" />
+              </span>
+            </div>
+
+            <p className="max-w-xl mx-auto dark:text-slate-400 text-slate-600 text-sm sm:text-lg leading-relaxed mb-5 sm:mb-8">
+              Construyo aplicaciones Full Stack y proyectos de datos de principio a fin, desde la base de datos hasta la interfaz.
+            </p>
+
+            <div className="flex items-center justify-center gap-2.5 sm:gap-4">
+              <button onClick={() => scrollToId("proyectos")}
+                className="group inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-semibold text-white
+                  bg-gradient-to-r from-blue-500 to-violet-600 shadow-lg shadow-blue-500/25
+                  active:scale-[0.97] transition-transform text-sm">
+                Ver proyectos
+                <ArrowRight size={16} className="motion-safe:group-hover:translate-x-1 transition-transform duration-200" />
+              </button>
+              <button onClick={() => scrollToId("contacto")}
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl font-semibold text-sm
+                  dark:bg-slate-800/80 bg-white/80 backdrop-blur
+                  dark:border-slate-700 border-slate-200 border dark:text-slate-200 text-slate-800
+                  active:scale-[0.97] transition-transform shadow-sm">
+                <Mail size={16} />
+                Contactar
+              </button>
+              {[
+                { Icon: GithubIcon, href: "https://github.com/carmonaa0116", label: "GitHub" },
+                { Icon: LinkedinIcon, href: "https://www.linkedin.com/in/alejandro-carmona-rodero-03b204321/", label: "LinkedIn" },
+              ].map(({ Icon, href, label }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
+                  className="hidden sm:flex w-11 h-11 items-center justify-center rounded-xl
+                    dark:bg-slate-800 bg-white dark:border-slate-700 border-slate-200 border
+                    dark:text-slate-400 text-slate-600 dark:hover:text-white hover:text-blue-500 hover:border-blue-500 transition-colors">
+                  <Icon size={18} />
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-5 sm:mt-8 flex flex-col items-center gap-1 dark:text-slate-500 text-slate-400 text-xs">
+              <span>Desliza</span>
+              <ChevronDown size={18} className="motion-safe:animate-bounce" />
+            </div>
+          </div>
         </div>
 
-        {/* Social */}
-        <div className="flex items-center justify-center gap-3 mt-7 sm:mt-8">
-          {[
-            { Icon: GithubIcon, href: "https://github.com/carmonaa0116", label: "GitHub" },
-            { Icon: LinkedinIcon, href: "https://www.linkedin.com/in/alejandro-carmona-rodero-03b204321/", label: "LinkedIn" },
-          ].map(({ Icon, href, label }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" title={label}
-              className="w-10 h-10 flex items-center justify-center rounded-lg
-                dark:bg-slate-800 bg-white dark:border-slate-700 border-slate-200 border
-                dark:text-slate-400 text-slate-600 dark:hover:text-white hover:text-blue-500
-                dark:hover:border-blue-500 hover:border-blue-500
-                hover:scale-110 transition-all duration-200">
-              <Icon size={18} />
-            </a>
-          ))}
-        </div>
-
-        <div className="mt-12 sm:mt-14 flex justify-center">
-          <ChevronDown size={22} className="dark:text-slate-700 text-slate-400 animate-bounce" />
-        </div>
+        {/* Etapas 2 y 3: proyectos de datos */}
+        {STORY.map((item, k) => (
+          <div key={item.title} ref={el => { layers.current[k + 1] = el; }} inert={stage !== k + 1}
+            className="absolute inset-0 opacity-0 px-5 sm:px-8 pt-20 sm:pt-24 pb-6 sm:pb-10">
+            <div className={`h-full max-w-6xl mx-auto flex flex-col ${k === 0 ? "md:flex-row-reverse" : "md:flex-row"} md:items-center gap-4 md:gap-12`}>
+              <div ref={el => { slots.current[k + 1] = el; }} className="flex-1 min-h-0 w-full md:h-[80%]" />
+              <StoryCaption item={item} />
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -997,7 +1076,7 @@ export default function App() {
       if (!el) return null;
       const o = new IntersectionObserver(
         ([e]) => { if (e.isIntersecting) setActive(id); },
-        { threshold: 0.3 }
+        { rootMargin: "-45% 0px -50% 0px" }
       );
       o.observe(el);
       return o;
@@ -1016,7 +1095,7 @@ export default function App() {
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 9999px; }
 `}</style>
-      <div className="dark:bg-slate-950 bg-slate-50 min-h-screen dark:text-white text-slate-900 transition-colors duration-300 overflow-x-hidden">
+      <div className="dark:bg-slate-950 bg-slate-50 min-h-screen dark:text-white text-slate-900 transition-colors duration-300 overflow-x-clip">
         <Navbar active={active} mode={mode} cycle={cycle} />
         <main>
           <Hero />
